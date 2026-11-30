@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del examen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="contenedor-resultado">
+
+    <section class="tarjeta-resultado">
+
+        <h1>RESULTADOS DEL EXAMEN</h1>
+
+        <div class="decoracion"></div>
+
+        <h2>¡Examen finalizado!</h2>
+
+        <p>
+            Participante:
+            <strong>{{ resultado.nombre }}</strong>
+        </p>
+
+        <div class="calificacion">
+            <span>Tu calificación</span>
+            <strong>{{ "%.1f"|format(resultado.calificacion) }}</strong>
+            <small>De 2.0 puntos</small>
+        </div>
+
+        <div class="estadisticas">
+
+            <div class="dato">
+                <strong>{{ resultado.aciertos }}</strong>
+                <span>Respuestas correctas</span>
+            </div>
+
+            <div class="dato">
+                <strong>{{ resultado.errores }}</strong>
+                <span>Respuestas incorrectas</span>
+            </div>
+
+            <div class="dato">
+                <strong>{{ "%.1f"|format(resultado.porcentaje) }}%</strong>
+                <span>Porcentaje de aciertos</span>
+            </div>
+
+        </div>
+
+        <p class="mensaje-final">
+            Gracias por realizar el examen.
+        </p>
+
+        <a href="{{ url_for('inicio') }}" class="boton-regresar">
+            VOLVER AL INICIO
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>
