@@ -1,0 +1,199 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #090611, #301052, #10091b);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor,
+.contenedor-examen,
+.contenedor-resultado {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #171020;
+    border: 1px solid #9b4dff;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(155, 77, 255, 0.2);
+}
+
+/* TÍTULOS */
+h1 {
+    color: #c58aff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+h2 {
+    color: #c58aff;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #e0c5ff;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #e6dcef;
+}
+
+/* ENCABEZADOS */
+.encabezado-examen {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.encabezado-examen p {
+    margin: 6px 0;
+}
+
+/* PREGUNTAS */
+.pregunta {
+    background: #21172d;
+    border: 1px solid #513276;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.opcion {
+    display: block;
+    padding: 10px;
+    margin: 7px 0;
+    background: #2b2038;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcion:hover {
+    background: #43265e;
+}
+
+.opcion input {
+    margin-right: 8px;
+    accent-color: #b66cff;
+}
+
+/* CAMPOS DE TEXTO */
+input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid #9b4dff;
+    border-radius: 8px;
+    background: #100b18;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #e34bff;
+    box-shadow: 0 0 8px rgba(227, 75, 255, 0.4);
+}
+
+.respuesta-texto {
+    margin-top: 10px;
+}
+
+/* BOTONES */
+button,
+.boton-enviar,
+.boton,
+a.boton {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #873ee6;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover,
+.boton-enviar:hover,
+.boton:hover,
+a.boton:hover {
+    background: #a85cff;
+    transform: translateY(-2px);
+}
+
+.boton-enviar {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* RESULTADOS */
+.resultado {
+    text-align: center;
+}
+
+.resultado p {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.calificacion {
+    color: #d69aff;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* MENSAJES DE ERROR */
+.error {
+    color: #ff7777;
+    background: #351820;
+    border: 1px solid #a83d55;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .contenedor,
+    .contenedor-examen,
+    .contenedor-resultado {
+        padding: 18px;
+        margin: 12px auto;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .pregunta {
+        padding: 15px;
+    }
+
+    button,
+    .boton-enviar,
+    .boton {
+        width: 100%;
+    }
+}
