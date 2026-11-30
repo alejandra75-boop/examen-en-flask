@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Programación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="contenedor-examen">
+
+    <header class="encabezado-examen">
+        <h1>EXAMEN DE PROGRAMACIÓN</h1>
+
+        <p>Participante: <strong>{{ nombre }}</strong></p>
+        <p>Responde las 20 preguntas.</p>
+        <p>Calificación máxima: 2.0 puntos.</p>
+        <p>Cada respuesta incorrecta resta 0.2 puntos.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('examen') }}">
+
+        {% for pregunta in preguntas %}
+
+        <section class="pregunta">
+
+            <h3>{{ loop.index }}. {{ pregunta.pregunta }}</h3>
+
+            {% if pregunta.tipo == "opcion" %}
+
+                {% for opcion in pregunta.opciones %}
+
+                <label class="opcion">
+                    <input
+                        type="radio"
+                        name="pregunta_{{ pregunta.id }}"
+                        value="{{ opcion[0] }}"
+                    >
+                    {{ opcion }}
+                </label>
+
+                {% endfor %}
+
+            {% elif pregunta.tipo == "verdadero_falso" %}
+
+                <label class="opcion">
+                    <input
+                        type="radio"
+                        name="pregunta_{{ pregunta.id }}"
+                        value="v"
+                    >
+                    Verdadero
+                </label>
+
+                <label class="opcion">
+                    <input
+                        type="radio"
+                        name="pregunta_{{ pregunta.id }}"
+                        value="f"
+                    >
+                    Falso
+                </label>
+
+            {% elif pregunta.tipo == "completar" %}
+
+                <input
+                    type="text"
+                    name="pregunta_{{ pregunta.id }}"
+                    placeholder="Escribe tu respuesta"
+                    class="respuesta-texto"
+                >
+
+            {% endif %}
+
+        </section>
+
+        {% endfor %}
+
+        <button type="submit" class="boton-enviar">
+            FINALIZAR EXAMEN
+        </button>
+
+    </form>
+
+</main>
+
+</body>
+</html>
